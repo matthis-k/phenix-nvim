@@ -15,11 +15,16 @@
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Retain the existing runtime until FBP restores the ACP package contract.
-    phenix-ai.url = "github:matthis-k/phenix-ai/ead8fb49bb58180e2c0d109d984376eaf11580c5";
+    # Checkpoint 0: consume one verified ACP runtime until FBP restores the
+    # production package contract (#1497 in matthis-k/phenix-ai).
+    phenix-ai = {
+      url = "github:matthis-k/phenix-ai/dbfe3476f50e7e84cfc2defd1d7bfc9c16cfcfa8";
+      inputs.phenix-flake-ci.follows = "phenix-flake-ci";
+    };
     phenix-ai-nvim = {
-      url = "github:matthis-k/phenix-ai.nvim/4b53939a934da04a1a2ea86ed6c96e6ca83d49ad";
+      url = "github:matthis-k/phenix-ai.nvim/95b027fccb0d82fff7e21b6c3355ef036dd127f3";
       inputs.phenix-ai.follows = "phenix-ai";
+      inputs.phenix-ai-fbp.follows = "phenix-ai";
     };
     nixpkgs.follows = "phenix-pins/nixpkgs";
     nix-wrapper-modules = {
